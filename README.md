@@ -15,8 +15,8 @@ Use it for brand monitoring, social listening, influencer research, ad intellige
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Goodreads Book API](#goodreads-book-api) | `/v2/goodreads/book` | 2 | Read one Goodreads book by the numeric id from search, such as 44767458 for Dune. |
-| [Goodreads Search API](#goodreads-search-api) | `/v2/goodreads/search` | 2 | Search Goodreads books by keyword. pagination.next is a Goodreads search URL for the following page. |
+| [Goodreads Book API](#goodreads-book-api) | `/v2/goodreads/book` | 200 | Read one Goodreads book by the numeric id from search, such as 44767458 for Dune. |
+| [Goodreads Search API](#goodreads-search-api) | `/v2/goodreads/search` | 200 | Search Goodreads books by keyword. pagination.next is a Goodreads search URL for the following page. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Goodreads book by the numeric id from search, such as 44767458 for Dune.
 
-`GET | POST https://api.piloterr.com/v2/goodreads/book` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/goodreads/book` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -187,7 +187,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Goodreads books by keyword. pagination.next is a Goodreads search URL for the following page.
 
-`GET | POST https://api.piloterr.com/v2/goodreads/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/goodreads/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -361,7 +361,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/goodreads/book` **2**, `/v2/goodreads/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/goodreads/book` **200**, `/v2/goodreads/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Goodreads API return?
 
