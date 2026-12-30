@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Goodreads Scraper API by Piloterr – scrape Goodreads data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=goodreads-scraper"><img src="images/banner.png" alt="Goodreads Scraper API by Piloterr – scrape Goodreads data as JSON" width="100%"></a>
 </p>
 
 # Goodreads Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=goodreads-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Goodreads Scraper API** lets you extract public data from Goodreads as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Goodreads Book API** — Read one Goodreads book by the numeric id from search, such as 44767458 for Dune.
-- **Goodreads Search API** — Search Goodreads books by keyword.
+- **Goodreads Book API** — Get one Goodreads book by id or URL: title, authors, average rating, review counts, ISBN, pages, format, genres, awards and description.
+- **Goodreads Search API** — Search Goodreads books by keyword and get titles, authors, series, average rating, rating and review counts, cover images and pages.
 
 Use it for brand monitoring, social listening, influencer research, ad intelligence or content analytics on public data.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Goodreads Book API](#goodreads-book-api) | `/v2/goodreads/book` | 200 | Read one Goodreads book by the numeric id from search, such as 44767458 for Dune. |
-| [Goodreads Search API](#goodreads-search-api) | `/v2/goodreads/search` | 200 | Search Goodreads books by keyword. pagination.next is a Goodreads search URL for the following page. |
+| [Goodreads Book API](#goodreads-book-api) | `/v2/goodreads/book` | 200 | Get one Goodreads book by id or URL |
+| [Goodreads Search API](#goodreads-search-api) | `/v2/goodreads/search` | 200 | Search Goodreads books by keyword and get titles, authors, series, average rating, rating and review counts, cover images and pages. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for brand monitoring, social listening, influencer research, ad intellige
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=goodreads-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Goodreads Book API
 
-Read one Goodreads book by the numeric id from search, such as 44767458 for Dune.
+Get one Goodreads book by id or URL: title, authors, average rating, review counts, ISBN, pages, format, genres, awards and description.
 
 `GET | POST https://api.piloterr.com/v2/goodreads/book` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Goodreads book by the numeric id from search, such as 44767458 for Dune
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. The numeric Goodreads book id from search, or a /book/show/ URL. A title is not accepted. |
+| `query` | string | ✅ | The numeric Goodreads book id, or a book URL containing /book/show/. A title is not accepted. |
 
 ### Python example
 
@@ -156,8 +156,8 @@ Example response from the API reference, abridged — real values depend on the 
   "published": "June 1, 1965",
   "book_format": "Hardcover",
   "description": "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable w…",
-  "ratings_count": 1723657,
-  "reviews_count": 90495
+  "ratings_count": 1747160,
+  "reviews_count": 92755
 }
 ```
 
@@ -165,27 +165,27 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `isbn` | string |  |
-| `image` | string |  |
-| `pages` | integer |  |
-| `title` | string |  |
-| `awards` | string[] |  |
-| `genres` | string[] |  |
-| `rating` | number |  |
-| `series` | string |  |
-| `authors` | string[] |  |
-| `language` | string |  |
-| `published` | string |  |
-| `book_format` | string |  |
-| `description` | string |  |
-| `ratings_count` | integer |  |
-| `reviews_count` | integer |  |
+| `id` | string | Goodreads book id. |
+| `url` | string | Address of the book page. |
+| `isbn` | string | ISBN of the edition. |
+| `image` | string | Cover image URL. |
+| `pages` | integer | Number of pages. |
+| `title` | string | Title of the book. |
+| `awards` | string[] | Literary awards, empty when none are listed. |
+| `genres` | string[] | Genres shown on the page. |
+| `rating` | number | Average reader rating out of 5. |
+| `series` | string | Series shown on the page. |
+| `authors` | string[] | Names of the authors. |
+| `language` | string | Language of the edition. |
+| `published` | string | First publication date, written in English. |
+| `book_format` | string | Edition format, such as Hardcover or Paperback. |
+| `description` | string | Book description from the page. |
+| `ratings_count` | integer | Number of ratings. |
+| `reviews_count` | integer | Number of written reviews. |
 
 ## Goodreads Search API
 
-Search Goodreads books by keyword. pagination.next is a Goodreads search URL for the following page.
+Search Goodreads books by keyword and get titles, authors, series, average rating, rating and review counts, cover images and pages.
 
 `GET | POST https://api.piloterr.com/v2/goodreads/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -193,8 +193,8 @@ Search Goodreads books by keyword. pagination.next is a Goodreads search URL for
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. A book keyword, or a Goodreads search URL (the path contains /search or the query contains q=). |
-| `page` | number | — | Optional. Page number, starting at 1. Omitted or blank uses page 1. A value below 1 returns 400. When query is already a Goodreads search URL, this number replaces the page parameter in that URL. |
+| `query` | string | ✅ | A book keyword, or a Goodreads search URL (the path contains /search or the address contains q=). |
+| `page` | number | — | Page number, starting at 1 (default). Set it for every page after the first, also when query is a URL: it replaces the page written in that URL. A value below 1 returns 400. |
 
 ### Python example
 
@@ -302,7 +302,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Books of the page: id, title, url, series, authors, rating, ratings_count, reviews_count and image. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -312,7 +312,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].authors` | string[] |  |
 | `results[].ratings_count` | integer |  |
 | `results[].reviews_count` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (books on this page), total_results (null), total_pages and next, the Goodreads address of the following page. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -346,7 +346,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Goodreads plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Goodreads plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=goodreads-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -362,7 +362,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/goodreads/book` **200**, `/v2/goodreads/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/goodreads/book` **200**, `/v2/goodreads/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=goodreads-scraper) for plans.
 
 ### What data does the Goodreads API return?
 
@@ -405,20 +405,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=goodreads-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=goodreads-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=goodreads-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=goodreads-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Goodreads is a trademark of its respective owner. This repository is not affiliated with or endorsed by Goodreads. Examples are released under the MIT license.</sub>
